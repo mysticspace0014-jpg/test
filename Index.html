@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Network Test</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.main{
+    font-size:38px;
+}
+
+.status{
+    margin-top:20px;
+    font-size:22px;
+}
+
+.ip{
+    position:fixed;
+    bottom:10px;
+    left:10px;
+    font-size:13px;
+    opacity:0.8;
+}
+
+.madeby{
+    position:fixed;
+    bottom:10px;
+    right:10px;
+    font-size:13px;
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div>
+    <div class="main">Running Network Test...</div>
+    <div class="status" id="status">Analyzing connection...</div>
+</div>
+
+<div class="ip" id="ip">Detecting IP...</div>
+<div class="madeby">made by Mystic</div>
+
+<script>
+async function loadIP(){
+    try{
+        const res = await fetch("https://api.ipify.org?format=json");
+        const data = await res.json();
+        document.getElementById("ip").innerText = "IP: " + data.ip;
+    }catch(e){
+        document.getElementById("ip").innerText = "IP: unavailable";
+    }
+}
+
+loadIP();
+
+// Fonction pour générer une connexion aléatoire avec probabilité
+function randomConnection(){
+    // Probabilités : 
+    // Mauvaise 20%, Moyenne 30%, Bonne 30%, Très bonne 20%
+    const r = Math.random();
+    if(r < 0.2) return "Mauvaise";
+    if(r < 0.5) return "Moyenne";
+    if(r < 0.8) return "Bonne";
+    return "Très bonne";
+}
+
+// Fonction pour simuler des drops aléatoires
+function simulateDrop(statusText){
+    // Ajoute un effet "drop" aléatoire
+    const dropChance = Math.random();
+    if(dropChance < 0.3) return statusText + " ⚠️ Packet loss detected!";
+    return statusText;
+}
+
+// Après 20 secondes, afficher la connexion finale
+setTimeout(function(){
+    let conn = randomConnection();
+    conn = simulateDrop(conn);
+    document.getElementById("status").innerText = "Connection: " + conn;
+}, 20000);
+</script>
+
+</body>
+</html>
